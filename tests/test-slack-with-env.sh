@@ -17,7 +17,7 @@
 # Load .env file if it exists (look in parent directory)
 if [ -f ../.env ]; then
   echo "📁 Loading credentials from .env file..."
-  export $(cat ../.env | grep -v '^#' | xargs)
+  set -a; . ../.env; set +a
   echo ""
 fi
 
