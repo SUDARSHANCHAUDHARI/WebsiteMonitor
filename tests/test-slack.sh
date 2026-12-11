@@ -16,6 +16,8 @@ echo ""
 
 # Check if using bot token or webhook
 if [ -n "$SLACK_BOT_TOKEN" ] && [ -n "$SLACK_CHANNEL" ]; then
+  # Channel is interpolated into JSON below; reject chars that would break it.
+  case "$SLACK_CHANNEL" in *[\"\\]*) echo "❌ SLACK_CHANNEL must not contain quotes or backslashes"; exit 1 ;; esac
   echo "📤 Using Bot Token method..."
   echo "Token: ${SLACK_BOT_TOKEN:0:10}... (hidden)"
   echo "Channel: $SLACK_CHANNEL"
